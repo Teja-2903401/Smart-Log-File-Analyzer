@@ -1,0 +1,14 @@
+2026-06-29 09:00:01 INFO User login successful
+2026-06-29 09:01:15 INFO File uploaded successfully
+2026-06-29 09:02:10 WARNING Disk space is low
+2026-06-29 09:03:20 ERROR Database connection failed
+2026-06-29 09:04:35 INFO User logged out
+2026-06-29 09:05:45 ERROR Invalid password
+2026-06-29 09:06:55 WARNING High CPU usage
+2026-06-29 09:07:30 ERROR Database connection failed
+2026-06-29 09:08:15 INFO Backup completed
+2026-06-29 09:09:50 ERROR File not found
+2026-06-30 11:45:00 ERROR Network Timeout
+2026-06-30 11:46:20 INFO User Login Successful
+2026-06-30 11:47:10 WARNING Memory Usage High
+2026-06-30 11:48:30 ERROR File Permission Denied

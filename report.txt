@@ -1,0 +1,9 @@
+===== LOG REPORT =====
+
+INFO : 4
+WARNING : 2
+ERROR : 4
+
+===== MOST FREQUENT ERROR =====
+D
+Occurred : a times
