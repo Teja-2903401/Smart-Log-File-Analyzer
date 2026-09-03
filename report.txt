@@ -1,9 +1,9 @@
 ===== LOG REPORT =====
 
-INFO : 4
-WARNING : 2
-ERROR : 4
+INFO : 5
+WARNING : 3
+ERROR : 6
 
 ===== MOST FREQUENT ERROR =====
-D
-Occurred : a times
+Database connection failed
+Occurred : 2 times

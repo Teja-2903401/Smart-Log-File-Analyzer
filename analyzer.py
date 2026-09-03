@@ -5,14 +5,16 @@ from datetime import datetime
 import os
 def analyze_logs():
 
+    if not os.path.exists("server.log"):
+        print("Error: server.log file not found!")
+        return [], 0, 0, 0, ("No Errors Found", 0)
+
     print("Reading:", os.path.abspath("server.log"))
 
     with open("server.log", "r") as file:
         logs = file.readlines()
 
     print("Total lines:", len(logs))
-    with open("server.log", "r") as file:
-        logs = file.readlines()
 
     info = 0
     warning = 0
@@ -28,8 +30,10 @@ def analyze_logs():
 
         elif "ERROR" in log:
             error += 1
-            message = log.split("ERROR")[1].strip()
-            error_list.append(message)
+            parts = log.split("ERROR")
+            if len(parts) > 1:
+                message = parts[1].strip()
+                error_list.append(message)
 
     counter = Counter(error_list)
 
@@ -53,7 +57,6 @@ def show_summary():
 
 
 def show_errors():
-
     logs, info, warning, error, most_common = analyze_logs()
     print("\n===== ERROR MESSAGES =====")
     for log in logs:
@@ -78,8 +81,8 @@ def generate_report():
         report.write(f"ERROR : {error}\n\n")
 
         report.write("===== MOST FREQUENT ERROR =====\n")
-        report.write(f"{most_common[0][0]}\n")
-        report.write(f"Occurred : {most_common[0][1]} times\n")
+        report.write(f"{most_common[0]}\n")
+        report.write(f"Occurred : {most_common[1]} times\n")
 
     print("\nReport generated successfully!")
 
@@ -108,38 +111,43 @@ def search_logs():
 
 # ---------------- MENU ----------------
 
-while True:
+def main():
+    while True:
+        print("\n==============================")
+        print("      LOG FILE ANALYZER")
+        print("==============================")
+        print("1. View Log Summary")
+        print("2. View Error Messages")
+        print("3. View Most Frequent Error")
+        print("4. Generate Report")
+        print("5. Search Logs")
+        print("6. Exit")
 
-    print("\n==============================")
-    print("      LOG FILE ANALYZER")
-    print("==============================")
-    print("1. View Log Summary")
-    print("2. View Error Messages")
-    print("3. View Most Frequent Error")
-    print("4. Generate Report")
-    print("5. Search Logs")
-    print("6. Exit")
+        choice = input("\nEnter your choice: ")
 
-    choice = input("\nEnter your choice: ")
+        if choice == "1":
+            show_summary()
 
-    if choice == "1":
-        show_summary()
+        elif choice == "2":
+            show_errors()
 
-    elif choice == "2":
-        show_errors()
+        elif choice == "3":
+            show_most_frequent_error()
 
-    elif choice == "3":
-        show_most_frequent_error()
+        elif choice == "4":
+            generate_report()
 
-    elif choice == "4":
-        generate_report()
+        elif choice == "5":
+            search_logs()
 
-    elif choice == "5":
-        search_logs()
+        elif choice == "6":
+            print("\nThank you for using Log File Analyzer!")
+            break
 
-    elif choice == "6":
-        print("\nThank you for using Log File Analyzer!")
-        break
+        else:
+            print("\nInvalid Choice! Try Again.")
 
-    else:
-        print("\nInvalid Choice! Try Again.")
+
+if __name__ == "__main__":
+    main()
+
